@@ -11,11 +11,13 @@ sudo usermod -aG docker "$USER"
 
 echo ">> Abriendo puertos 80 (production) y 8080 (staging) en el firewall del SO"
 # Las imágenes Ubuntu de OCI traen reglas iptables que bloquean todo menos SSH
+# (las reglas deben quedar ANTES del REJECT, si no nunca se aplican)
 for port in 80 8080; do
-  sudo iptables -C INPUT -p tcp --dport "$port" -j ACCEPT 2>/dev/null \
-    || sudo iptables -I INPUT 6 -m state --state NEW -p tcp --dport "$port" -j ACCEPT
+  while sudo iptables -D INPUT -m state --state NEW -p tcp --dport "$port" -j ACCEPT 2>/dev/null; do :; done
+  pos=$(sudo iptables -L INPUT --line-numbers -n | awk '$2=="REJECT"{print $1; exit}')
+  sudo iptables -I INPUT "${pos:-1}" -m state --state NEW -p tcp --dport "$port" -j ACCEPT
 done
-sudo apt-get install -y iptables-persistent
+sudo DEBIAN_FRONTEND=noninteractive apt-get install -y iptables-persistent
 sudo netfilter-persistent save
 
 mkdir -p ~/examenfinal/production ~/examenfinal/staging

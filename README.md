@@ -52,13 +52,13 @@ Crear un *Access Token* en Docker Hub → Account Settings → Personal access t
 
 | Tipo | Nombre | Valor |
 |---|---|---|
-| Secret | `DOCKERHUB_USERNAME` | usuario de Docker Hub |
+| **Variable** | `DOCKERHUB_USERNAME` | usuario de Docker Hub |
 | Secret | `DOCKERHUB_TOKEN` | access token de Docker Hub |
 | Secret | `OCI_USER` | `ubuntu` (u `opc` en Oracle Linux) |
 | Secret | `OCI_SSH_KEY` | contenido de la llave **privada** SSH de la VM |
 | **Variable** | `OCI_HOST` | IP pública de la VM |
 
-> `OCI_HOST` va como *Variable* (no Secret) para que la IP se muestre en el resumen del pipeline; los secrets aparecen como `***`.
+> `OCI_HOST` y `DOCKERHUB_USERNAME` van como *Variables* (no Secrets) para que la IP y el nombre de la imagen se muestren en el resumen del pipeline; los secrets aparecen como `***`.
 
 La imagen en Docker Hub debe ser **pública** (por defecto lo es) para que la VM pueda hacer `docker compose pull` sin login.
 
