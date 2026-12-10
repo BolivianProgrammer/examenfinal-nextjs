@@ -1,0 +1,18 @@
+# Usado en local (docker compose up --build) y en el servidor OCI
+# (el pipeline exporta las variables y ejecuta docker compose pull && up -d).
+services:
+  web:
+    image: ${DOCKERHUB_USERNAME:-local}/examenfinal-nextjs:${IMAGE_TAG:-latest}
+    build: .
+    container_name: examenfinal-${APP_ENV:-local}
+    restart: unless-stopped
+    ports:
+      - "${HOST_PORT:-3000}:3000"
+    environment:
+      APP_ENV: ${APP_ENV:-local}
+      PUBLIC_IP: ${PUBLIC_IP:-127.0.0.1}
+      APP_VERSION: ${APP_VERSION:-dev-local}
+      GIT_BRANCH: ${GIT_BRANCH:-local}
+      DEPLOYED_AT: ${DEPLOYED_AT:-}
+      PIPELINE_URL: ${PIPELINE_URL:-}
+      TEST_RESULT: ${TEST_RESULT:-sin ejecutar}
