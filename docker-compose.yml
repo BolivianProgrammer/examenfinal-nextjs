@@ -2,7 +2,7 @@
 # (el pipeline exporta las variables y ejecuta docker compose pull && up -d).
 services:
   web:
-    image: ${DOCKERHUB_USERNAME:-bolivianprogrammer}/examenfinal-nextjs:${IMAGE_TAG:-latest}
+    image: ${DOCKERHUB_USERNAME:-boliviandev}/examenfinal:${IMAGE_TAG:-latest}
     build: .
     container_name: examenfinal-${APP_ENV:-local}
     restart: unless-stopped

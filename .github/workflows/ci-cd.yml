@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  IMAGE_NAME: ${{ vars.DOCKERHUB_USERNAME }}/examenfinal-nextjs
+  IMAGE_NAME: ${{ vars.DOCKERHUB_USERNAME }}/examenfinal
 
 jobs:
   # ------------------------------------------------------------------
